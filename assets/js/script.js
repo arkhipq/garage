@@ -1,12 +1,15 @@
 "use strict";
 
-/* ===== 0. Фото: положите assets/img/cars/<id>.webp и добавьте id сюда ===== */
-const PHOTO_READY = new Set([
-  // 26, 38, 77,
-]);
+/* ===== 0. Фото =====
+   Укажите, сколько фото у каждой машины: файлы assets/img/cars/<id>-<n>.webp,
+   n от 1 до указанного числа, без пропусков. Пример: у Rio пять фото, у Camry три.
+   Машины без записи показывают SVG-силуэт. */
+const PHOTOS = {
+  1: 1,
+  // 39: 3,
+};
 
-/* ===== 1. Данные: 100 машин =====
-   price — цена новой (Base). used считается формулой вторичного рынка. */
+/* ===== 1. Данные: 100 машин ===== */
 const CURRENT_YEAR = 2026;
 const CARS = [
   { id: 1,  brand: "Lada", model: "Granta",          year: 2024, price: 1100000, power: 90,  gearbox: "МКПП",    drive: "передний", accel: 12.2, body: "sedan", cls: "budget",  signature: "Обогрев лобового стекла", desc: "Самая доступная новая машина России: простой салон, дешёвые запчасти и обслуживание, идеальна как первый автомобиль." },
@@ -157,7 +160,6 @@ function buildTrims(car) {
 }
 for (const car of CARS) car.trims = buildTrims(car);
 
-/* Оценка вторичного рынка: −10% за год возраста, но не ниже 40% от новой */
 function usedPrice(car) {
   const age = Math.max(0, CURRENT_YEAR - car.year);
   const factor = Math.max(0.4, 1 - 0.1 * age);
@@ -165,6 +167,7 @@ function usedPrice(car) {
 }
 
 const MAX_COMPARE = 10;
+const REDUCE_MOTION = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ===== 2. Утилиты и состояние ===== */
 const $ = (sel) => document.querySelector(sel);
@@ -220,11 +223,12 @@ function saveCompare() { try { localStorage.setItem("compare", JSON.stringify([.
 const getTrimIndex = (id) => clampTrim(trimChoice.get(id) ?? 0);
 const getTrim = (car) => car.trims[getTrimIndex(car.id)];
 
+/* Одиночная картинка (чипы, таблица): первое фото или силуэт */
 function createCarImage(car, extraClass) {
   const img = document.createElement("img");
   const fallback = BODY_TYPES[car.body].img;
-  const hasPhoto = PHOTO_READY.has(car.id);
-  img.src = hasPhoto ? `assets/img/cars/${car.id}.webp` : fallback;
+  const hasPhoto = Boolean(PHOTOS[car.id]);
+  img.src = hasPhoto ? `assets/img/cars/${car.id}-1.webp` : fallback;
   if (hasPhoto) img.classList.add("is-photo");
   if (extraClass) img.classList.add(extraClass);
   img.alt = `${car.brand} ${car.model} — ${BODY_TYPES[car.body].label.toLowerCase()}`;
@@ -237,6 +241,82 @@ function createCarImage(car, extraClass) {
     img.src = fallback;
   });
   return img;
+}
+
+/* ===== Галерея: свайп на телефоне, стрелки и точки на компе ===== */
+function createGallery(car, mode) {
+  const count = PHOTOS[car.id] | 0;
+  const box = document.createElement("div");
+  box.className = "gallery" + (mode === "big" ? " gallery--big" : "");
+  const track = document.createElement("div");
+  track.className = "gallery__track";
+  track.tabIndex = 0;
+  track.setAttribute("aria-label", `Фотографии: ${car.brand} ${car.model}`);
+
+  const slides = [];
+  if (count > 0) {
+    for (let n = 1; n <= count; n++) {
+      const slide = document.createElement(mode === "big" ? "div" : "a");
+      slide.className = "gallery__slide";
+      if (mode !== "big") { slide.href = `car.html?id=${car.id}`; slide.tabIndex = -1; }
+      const img = document.createElement("img");
+      img.src = `assets/img/cars/${car.id}-${n}.webp`;
+      img.alt = `${car.brand} ${car.model}, фото ${n} из ${count}`;
+      img.width = 640; img.height = 320;
+      img.loading = "lazy";
+      img.classList.add("is-photo");
+      img.addEventListener("error", () => {
+        if (img.dataset.fb) return;
+        img.dataset.fb = "1";
+        img.classList.remove("is-photo");
+        img.src = BODY_TYPES[car.body].img; // файл потерялся — показываем силуэт
+      });
+      slide.append(img);
+      track.append(slide);
+      slides.push(slide);
+    }
+  } else {
+    const slide = document.createElement("div");
+    slide.className = "gallery__slide";
+    slide.append(createCarImage(car));
+    track.append(slide);
+    slides.push(slide);
+    box.classList.add("gallery--single");
+  }
+  box.append(track);
+
+  if (slides.length > 1) {
+    const dots = document.createElement("div");
+    dots.className = "gallery__dots";
+    slides.forEach((s, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "gallery__dot";
+      dot.setAttribute("aria-label", `Фото ${i + 1}`);
+      dot.addEventListener("click", () => go(i));
+      dots.append(dot);
+    });
+    const current = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+    const go = (i) => track.scrollTo({ left: i * track.clientWidth, behavior: REDUCE_MOTION ? "auto" : "smooth" });
+    const prev = document.createElement("button");
+    prev.type = "button"; prev.className = "gallery__btn gallery__btn--prev";
+    prev.setAttribute("aria-label", "Предыдущее фото"); prev.textContent = "‹";
+    prev.addEventListener("click", () => go((current() - 1 + slides.length) % slides.length));
+    const next = document.createElement("button");
+    next.type = "button"; next.className = "gallery__btn gallery__btn--next";
+    next.setAttribute("aria-label", "Следующее фото"); next.textContent = "›";
+    next.addEventListener("click", () => go((current() + 1) % slides.length));
+    track.addEventListener("scroll", () => {
+      requestAnimationFrame(() => {
+        const i = current();
+        for (const [j, dot] of dots.children) ;
+        [...dots.children].forEach((dot, j) => dot.classList.toggle("is-active", j === i));
+      });
+    });
+    dots.children[0].classList.add("is-active");
+    box.append(prev, next, dots);
+  }
+  return box;
 }
 
 function createTrimBadge(index, name) {
@@ -371,28 +451,23 @@ if (grid) {
     card.className = "card";
     card.style.setProperty("--i", Math.min(index, 12));
 
+    card.append(createGallery(car, "card")); // галерея или силуэт
+
     const main = document.createElement("a");
     main.className = "card__main";
     main.href = `car.html?id=${car.id}`;
     main.setAttribute("aria-label", `Подробнее: ${car.brand} ${car.model}`);
-
-    const imgWrap = document.createElement("div");
-    imgWrap.className = "card__img";
-    imgWrap.append(createCarImage(car));
-
     const title = document.createElement("h3");
     title.className = "card__title";
     title.textContent = `${car.brand} ${car.model}`;
-
     const tags = document.createElement("p");
     tags.className = "card__tags";
     for (const text of [String(car.year), BODY_TYPES[car.body].label, CLASSES[car.cls].label, `#${car.id}`]) {
       const tag = document.createElement("span");
-      tag.className = "tag";
-      tag.textContent = text;
+      tag.className = "tag"; tag.textContent = text;
       tags.append(tag);
     }
-    main.append(imgWrap, title, tags);
+    main.append(title, tags);
 
     const trims = document.createElement("fieldset");
     trims.className = "trims";
@@ -408,8 +483,7 @@ if (grid) {
       input.type = "radio"; input.className = "sr-only";
       input.name = `trim-${car.id}`; input.value = String(i); input.checked = i === current;
       const pill = document.createElement("span");
-      pill.className = "trim__pill";
-      pill.textContent = trim.name;
+      pill.className = "trim__pill"; pill.textContent = trim.name;
       label.append(input, pill);
       trims.append(label);
     });
@@ -831,9 +905,9 @@ if (carPage) {
     carPage.hidden = true;
     $("#car-notfound").hidden = false;
   } else {
-    carPage.hidden = false; // ИСПРАВЛЕНО: снимаем скрытие, иначе страница пустая
+    carPage.hidden = false;
     document.title = `${car.brand} ${car.model} — Автокаталог «Гараж»`;
-    $("#car-img").append(createCarImage(car));
+    $("#car-img").append(createGallery(car, "big")); // галерея или силуэт
 
     $("#car-title").textContent = `${car.brand} ${car.model}`;
     const tags = $("#car-tags");
@@ -917,7 +991,7 @@ function syncUI() {
 
 /* ===== 14. Инициализация ===== */
 updateNavCounts();
-updateAllButtons(); // ИСПРАВЛЕНО: кнопки на car.html/compare.html получают состояние сразу
+updateAllButtons();
 if (window.renderCatalog) {
   window.renderCatalog();
   $("#stat-cars").textContent = CARS.length;
