@@ -1,4 +1,4 @@
-/* ===== Палитра «ночная трасса» ===== */
+@import url("gallery.css");
 :root {
   --bg: #eef1f6; --card: #ffffff; --text: #141a26; --muted: #5b6478;
   --accent: #2457ff; --accent-2: #e0263a; --accent-text: #ffffff;
