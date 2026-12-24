@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сравнение — Автокаталог «Гараж»</title>
+  <meta name="description" content="Сравнение характеристик, цен и оснащения выбранных автомобилей, включая оценку б/у.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      var t = "light";
+      try {
+        t = localStorage.getItem("theme");
+        if (t !== "light" && t !== "dark") {
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+      } catch (e) {}
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="Автокаталог Гараж — на главную">🚗 <span>Гараж</span></a>
+
+      <nav class="nav" id="site-nav" aria-label="Основная навигация">
+        <a class="nav__link" href="index.html#catalog">Каталог</a>
+        <a class="nav__link is-active" href="compare.html" aria-current="page">Сравнение <span class="badge js-compare-count" role="status">0</span></a>
+        <a class="nav__link" href="index.html#garage">Мой гараж <span class="badge js-garage-count" role="status">0</span></a>
+        <a class="nav__link" href="index.html#testdrive">Тест-драйв</a>
+      </nav>
+
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему" aria-pressed="false">
+        <span class="theme-toggle__sun" aria-hidden="true">🌞</span>
+        <span class="theme-toggle__moon" aria-hidden="true">🌙</span>
+      </button>
+
+      <button class="burger" id="burger" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню">
+        <span class="burger__line"></span><span class="burger__line"></span><span class="burger__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="container section">
+    <h1>Сравнение автомобилей</h1>
+    <p class="section-hint">
+      <span class="star" aria-hidden="true">★</span> — лучшее значение в строке ·
+      <span class="feat-yes" aria-hidden="true">✓</span> — опция есть в выбранной комплектации.
+      Добавляют машины в каталоге кнопкой «⇄ Сравнить», максимум три.
+    </p>
+
+    <div class="empty" id="compare-page-empty" hidden>
+      Пока нечего сравнивать. <a href="index.html#catalog">Перейдите в каталог</a> и отметьте две-три машины кнопкой «⇄ Сравнить».
+    </div>
+
+    <div id="compare-page-wrap" hidden>
+      <div class="chips-row" id="compare-page-chips"></div>
+      <div class="table-wrap" id="compare-page-table"></div>
+      <p class="compare-page__actions">
+        <a class="btn btn--primary" href="index.html#catalog">Добавить ещё машину</a>
+        <button class="btn btn--ghost" id="compare-page-clear" type="button">Очистить сравнение</button>
+      </p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Учебный проект · курс «Программирование в сетевых операционных средах» · 2026</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

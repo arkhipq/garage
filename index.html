@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Автокаталог «Гараж» — 100 машин, комплектации, сравнение</title>
+  <meta name="description" content="Каталог из 100 автомобилей: Lada, китайские, премиум и электро. Комплектации, цены новых и б/у, сравнение, гараж и запись на тест-драйв.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      var t = "light";
+      try {
+        t = localStorage.getItem("theme");
+        if (t !== "light" && t !== "dark") {
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+      } catch (e) {}
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="Автокаталог Гараж — на главную">🚗 <span>Гараж</span></a>
+
+      <nav class="nav" id="site-nav" aria-label="Основная навигация">
+        <a class="nav__link" href="index.html#catalog">Каталог</a>
+        <a class="nav__link" href="compare.html">Сравнение <span class="badge js-compare-count" role="status">0</span></a>
+        <a class="nav__link" href="index.html#garage">Мой гараж <span class="badge js-garage-count" role="status">0</span></a>
+        <a class="nav__link" href="index.html#testdrive">Тест-драйв</a>
+      </nav>
+
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему" aria-pressed="false">
+        <span class="theme-toggle__sun" aria-hidden="true">🌞</span>
+        <span class="theme-toggle__moon" aria-hidden="true">🌙</span>
+      </button>
+
+      <button class="burger" id="burger" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню">
+        <span class="burger__line"></span><span class="burger__line"></span><span class="burger__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container">
+      <h1>Автокаталог «Гараж»</h1>
+      <p>Сто автомобилей — от «Гранты» до премиальных китайцев и электрокаров. Нажмите на машину, чтобы прочитать описание и увидеть цену на вторичке. Сравнивайте до трёх машин на отдельной странице.</p>
+      <div class="hero__meta">
+        <span class="stat"><b id="stat-cars">0</b> машин в каталоге</span>
+        <span class="stat"><b id="stat-brands">0</b> марок</span>
+        <span class="stat"><b id="stat-bodies">0</b> типов кузова</span>
+        <span class="stat"><b id="stat-trims">0</b> комплектаций</span>
+      </div>
+      <a class="btn btn--primary" href="#catalog">Смотреть каталог</a>
+    </section>
+
+    <section class="container section" id="catalog" aria-labelledby="catalog-title">
+      <h2 id="catalog-title" tabindex="-1">Каталог автомобилей</h2>
+      <p class="section-hint">Нажмите на машину — откроется страница с описанием и ценой б/у. Кнопка «⇄ Сравнить» добавляет её на страницу сравнения (до трёх).</p>
+
+      <form class="filters" id="filters">
+        <div class="field">
+          <label for="filter-search">Поиск</label>
+          <input type="search" id="filter-search" placeholder="Марка или модель…" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="filter-brand">Марка</label>
+          <select id="filter-brand"><option value="">Все марки</option></select>
+        </div>
+        <div class="field">
+          <label for="filter-body">Кузов</label>
+          <select id="filter-body"><option value="">Любой кузов</option></select>
+        </div>
+        <div class="field">
+          <label for="filter-class">Класс</label>
+          <select id="filter-class"><option value="">Все классы</option></select>
+        </div>
+        <div class="field">
+          <label for="filter-sort">Сортировка</label>
+          <select id="filter-sort">
+            <option value="price-asc">Сначала дешевле</option>
+            <option value="price-desc">Сначала дороже</option>
+            <option value="year-desc">Сначала новее</option>
+            <option value="power-desc">Сначала мощнее</option>
+          </select>
+        </div>
+        <button class="btn btn--ghost filters__reset" type="reset">Сбросить</button>
+      </form>
+
+      <p class="catalog__count" id="catalog-count" role="status">Найдено: 0</p>
+      <div class="catalog__grid" id="catalog-grid"></div>
+      <p class="empty" id="catalog-empty" hidden>По вашему запросу ничего не найдено. Попробуйте смягчить фильтры.</p>
+      <noscript><p class="empty">Для работы каталога нужен включённый JavaScript.</p></noscript>
+    </section>
+
+    <section class="container section" id="garage" aria-labelledby="garage-title">
+      <h2 id="garage-title" tabindex="-1">Мой гараж</h2>
+      <p class="empty" id="garage-empty">Гараж пуст. Добавьте машины из каталога кнопкой «В гараж» — сохранится выбранная комплектация.</p>
+      <ul class="garage__list" id="garage-list"></ul>
+      <div class="garage__footer">
+        <p class="garage__total" id="garage-total" hidden></p>
+        <button class="btn btn--ghost" id="garage-clear" type="button" hidden>Очистить гараж</button>
+      </div>
+    </section>
+
+    <section class="container section" id="testdrive" aria-labelledby="testdrive-title">
+      <h2 id="testdrive-title">Запись на тест-драйв</h2>
+      <p>Заполните заявку — данные проверяются прямо на странице, без отправки на сервер.</p>
+
+      <form class="booking" id="booking-form">
+        <div class="field">
+          <label for="bk-name">Имя *</label>
+          <input id="bk-name" name="name" type="text" required maxlength="50" autocomplete="name" aria-describedby="err-name">
+          <p class="field__error" id="err-name" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="bk-phone">Телефон *</label>
+          <input id="bk-phone" name="phone" type="tel" required inputmode="tel" pattern="(\+7|8)\d{10}"
+                 placeholder="+79991234567" title="Формат: +7XXXXXXXXXX или 8XXXXXXXXXX (11 цифр)"
+                 autocomplete="tel" aria-describedby="err-phone">
+          <p class="field__error" id="err-phone" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="bk-email">Электронная почта *</label>
+          <input id="bk-email" name="email" type="email" required autocomplete="email" aria-describedby="err-email">
+          <p class="field__error" id="err-email" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="bk-model">Модель *</label>
+          <select id="bk-model" name="model" required aria-describedby="err-model">
+            <option value="">— выберите модель —</option>
+          </select>
+          <p class="field__error" id="err-model" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="bk-trim">Комплектация *</label>
+          <select id="bk-trim" name="trim" required aria-describedby="err-trim">
+            <option value="">— сначала выберите модель —</option>
+          </select>
+          <p class="field__error" id="err-trim" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="bk-date">Дата *</label>
+          <input id="bk-date" name="date" type="date" required aria-describedby="err-date">
+          <p class="field__error" id="err-date" aria-live="polite"></p>
+        </div>
+        <div class="field field--wide">
+          <label for="bk-comment">Комментарий <span class="counter" id="comment-count">0 / 200</span></label>
+          <textarea id="bk-comment" name="comment" maxlength="200" rows="3" aria-describedby="err-comment"></textarea>
+          <p class="field__error" id="err-comment" aria-live="polite"></p>
+        </div>
+        <div class="field field--wide field--check">
+          <input id="bk-consent" name="consent" type="checkbox" required aria-describedby="err-consent">
+          <label for="bk-consent">Согласен на обработку персональных данных *</label>
+          <p class="field__error" id="err-consent" aria-live="polite"></p>
+        </div>
+        <button class="btn btn--primary" type="submit">Отправить заявку</button>
+      </form>
+
+      <div class="booking__result" id="booking-result" role="status" hidden>
+        <h3>Заявка принята ✓</h3>
+        <p id="booking-summary"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Учебный проект · курс «Программирование в сетевых операционных средах» · 2026</p>
+    </div>
+  </footer>
+
+  <div class="compare-bar" id="compare-bar" role="region" aria-label="Панель сравнения" hidden>
+    <div class="container compare-bar__inner" id="compare-inner">
+      <div class="compare-bar__chips" id="compare-chips"></div>
+      <p class="compare-bar__count js-compare-count-text" aria-live="polite">0 / 3</p>
+      <div class="compare-bar__actions">
+        <a class="btn btn--primary btn--sm" id="compare-open" href="compare.html">Открыть сравнение</a>
+        <button class="btn btn--ghost btn--sm" id="compare-clear" type="button">Очистить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

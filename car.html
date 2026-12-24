@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Машина — Автокаталог «Гараж»</title>
+  <meta name="description" content="Описание автомобиля, комплектации, цена новой и оценка стоимости на б/у рынке.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚗</text></svg>">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      var t = "light";
+      try {
+        t = localStorage.getItem("theme");
+        if (t !== "light" && t !== "dark") {
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+      } catch (e) {}
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="Автокаталог Гараж — на главную">🚗 <span>Гараж</span></a>
+
+      <nav class="nav" id="site-nav" aria-label="Основная навигация">
+        <a class="nav__link" href="index.html#catalog">Каталог</a>
+        <a class="nav__link" href="compare.html">Сравнение <span class="badge js-compare-count" role="status">0</span></a>
+        <a class="nav__link" href="index.html#garage">Мой гараж <span class="badge js-garage-count" role="status">0</span></a>
+        <a class="nav__link" href="index.html#testdrive">Тест-драйв</a>
+      </nav>
+
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему" aria-pressed="false">
+        <span class="theme-toggle__sun" aria-hidden="true">🌞</span>
+        <span class="theme-toggle__moon" aria-hidden="true">🌙</span>
+      </button>
+
+      <button class="burger" id="burger" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Открыть меню">
+        <span class="burger__line"></span><span class="burger__line"></span><span class="burger__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="container section">
+    <p class="back-link"><a href="index.html#catalog">← Назад к каталогу</a></p>
+
+    <article class="car-page" id="car-page" hidden>
+      <div class="car-page__media">
+        <div class="car-page__img" id="car-img"></div>
+      </div>
+
+      <div class="car-page__info">
+        <h1 id="car-title"></h1>
+        <p class="card__tags" id="car-tags"></p>
+        <p class="car-desc" id="car-desc"></p>
+
+        <div class="price-block">
+          <div class="price-block__cell">
+            <span class="price-block__label">Новая, выбранная комплектация</span>
+            <strong class="price-block__value" id="car-price"></strong>
+          </div>
+          <div class="price-block__cell">
+            <span class="price-block__label">Б/у, средняя по рынку</span>
+            <strong class="price-block__value price-block__used" id="car-used"></strong>
+          </div>
+        </div>
+        <p class="price-note">Оценка вторичного рынка: −10% за каждый год возраста от цены новой, но не ниже 40%.</p>
+
+        <div id="car-trims"></div>
+
+        <dl class="card__specs car-page__specs" id="car-specs"></dl>
+
+        <details class="equip" id="car-equip">
+          <summary>Оснащение · <span id="car-equip-count"></span></summary>
+          <ul class="equip__list" id="car-equip-list"></ul>
+        </details>
+
+        <div class="car-page__actions">
+          <button class="btn btn--ghost" id="car-garage-btn" type="button">В гараж</button>
+          <button class="btn btn--ghost" id="car-compare-btn" type="button">⇄ Сравнить</button>
+        </div>
+      </div>
+    </article>
+
+    <div class="empty" id="car-notfound" hidden>
+      Машина не найдена. Возможно, ссылка устарела. <a href="index.html#catalog">Вернуться в каталог</a>.
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Учебный проект · курс «Программирование в сетевых операционных средах» · 2026</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
