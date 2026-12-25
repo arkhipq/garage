@@ -266,7 +266,7 @@ function createGallery(car, mode) {
         if (img.dataset.fb) return;
         img.dataset.fb = "1";
         img.classList.remove("is-photo");
-        img.src = BODY_TYPES[car.body].img; // файл потерялся — показываем силуэт
+        img.src = BODY_TYPES[car.body].img;
       });
       slide.append(img);
       track.append(slide);
@@ -290,27 +290,33 @@ function createGallery(car, mode) {
       dot.type = "button";
       dot.className = "gallery__dot";
       dot.setAttribute("aria-label", `Фото ${i + 1}`);
-      dot.addEventListener("click", () => go(i));
+      dot.addEventListener("click", (e) => {
+        e.preventDefault();
+        go(i);
+      });
       dots.append(dot);
     });
-    const current = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
-    const go = (i) => track.scrollTo({ left: i * track.clientWidth, behavior: REDUCE_MOTION ? "auto" : "smooth" });
+    const slideWidth = () => track.clientWidth;
+    const current = () => Math.round(track.scrollLeft / Math.max(1, slideWidth()));
+    const go = (i) => {
+      track.scrollLeft = i * slideWidth();
+      setActive(i);
+    };
+    const setActive = (i) => {
+      [...dots.children].forEach((dot, j) => dot.classList.toggle("is-active", j === i));
+    };
     const prev = document.createElement("button");
     prev.type = "button"; prev.className = "gallery__btn gallery__btn--prev";
     prev.setAttribute("aria-label", "Предыдущее фото"); prev.textContent = "‹";
-    prev.addEventListener("click", () => go((current() - 1 + slides.length) % slides.length));
+    prev.addEventListener("click", (e) => { e.preventDefault(); go((current() - 1 + slides.length) % slides.length); });
     const next = document.createElement("button");
     next.type = "button"; next.className = "gallery__btn gallery__btn--next";
     next.setAttribute("aria-label", "Следующее фото"); next.textContent = "›";
-    next.addEventListener("click", () => go((current() + 1) % slides.length));
+    next.addEventListener("click", (e) => { e.preventDefault(); go((current() + 1) % slides.length); });
     track.addEventListener("scroll", () => {
-      requestAnimationFrame(() => {
-        const i = current();
-        for (const [j, dot] of dots.children) ;
-        [...dots.children].forEach((dot, j) => dot.classList.toggle("is-active", j === i));
-      });
+      requestAnimationFrame(() => setActive(current()));
     });
-    dots.children[0].classList.add("is-active");
+    setActive(0);
     box.append(prev, next, dots);
   }
   return box;
