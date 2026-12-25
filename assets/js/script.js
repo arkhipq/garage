@@ -1,214 +1,18 @@
 "use strict";
 
-/* ===== 0. Фото: сколько кадров у машины (id-1.webp ... id-N.webp) ===== */
+/* ===== 0. Фото ===== */
 const PHOTOS = {
-   1: 1,
-1: 2,
-1: 3,
-1: 4,
-2: 1,
-2: 2,
-2: 3,
-2: 4,
-3: 1,
-3: 2,
-3: 3,
-3: 4,
-4: 1,
-4: 2,
-4: 3,
-4: 4,
-5: 1,
-5: 2,
-5: 3,
-5: 4,
-6: 1,
-6: 2,
-6: 3,
-6: 4,
-7: 1,
-7: 2,
-7: 3,
-7: 4,
-8: 1,
-8: 2,
-8: 3,
-8: 4,
-9: 1,
-9: 2,
-9: 3,
-9: 4,
-10: 1,
-10: 2,
-10: 3,
-10: 4,
-11: 1,
-11: 2,
-11: 3,
-11: 4,
-12: 1,
-12: 2,
-12: 3,
-12: 4,
-13: 1,
-13: 2,
-13: 3,
-13: 4,
-14: 1,
-14: 2,
-14: 3,
-14: 4,
-15: 1,
-15: 2,
-15: 3,
-15: 4,
-16: 1,
-16: 2,
-16: 3,
-16: 4,
-17: 1,
-17: 2,
-17: 3,
-17: 4,
-18: 1,
-18: 2,
-18: 3,
-18: 4,
-19: 1,
-19: 2,
-19: 3,
-19: 4,
-20: 1,
-20: 2,
-20: 3,
-20: 4,
-21: 1,
-21: 2,
-21: 3,
-21: 4,
-22: 1,
-22: 2,
-22: 3,
-22: 4,
-23: 1,
-23: 2,
-23: 3,
-23: 4,
-24: 1,
-24: 2,
-24: 3,
-24: 4,
-25: 1,
-25: 2,
-25: 3,
-25: 4,
-26: 1,
-26: 2,
-26: 3,
-26: 4,
-27: 1,
-27: 2,
-27: 3,
-27: 4,
-28: 1,
-28: 2,
-28: 3,
-28: 4,
-29: 1,
-29: 2,
-29: 3,
-29: 4,
-30: 1,
-30: 2,
-30: 3,
-30: 4,
-31: 1,
-31: 2,
-31: 3,
-31: 4,
-32: 1,
-32: 2,
-32: 3,
-32: 4,
-33: 1,
-33: 2,
-33: 3,
-33: 4,
-34: 1,
-34: 2,
-34: 3,
-34: 4,
-35: 1,
-35: 2,
-35: 3,
-35: 4,
-36: 1,
-36: 2,
-36: 3,
-36: 4,
-37: 1,
-37: 2,
-37: 3,
-37: 4,
-38: 1,
-38: 2,
-38: 3,
-38: 4,
-39: 1,
-39: 2,
-39: 3,
-39: 4,
-40: 1,
-40: 2,
-40: 3,
-40: 4,
-41: 1,
-41: 2,
-41: 3,
-41: 4,
-42: 1,
-42: 2,
-42: 3,
-42: 4,
-43: 1,
-43: 2,
-43: 3,
-43: 4,
-44: 1,
-44: 2,
-44: 3,
-44: 4,
-45: 1,
-45: 2,
-45: 3,
-45: 4,
-46: 1,
-46: 2,
-46: 3,
-46: 4,
-47: 1,
-47: 2,
-47: 3,
-47: 4,
-48: 1,
-48: 2,
-48: 3,
-48: 4,
-49: 1,
-49: 2,
-49: 3,
-49: 4,
-50: 1,
-50: 2,
-50: 3,
-50: 4,
+  1: 4, 2: 4, 3: 4, 4: 4, 5: 4, 6: 4, 7: 4, 8: 4, 9: 4, 10: 4,
+  11: 4, 12: 4, 13: 4, 14: 4, 15: 4, 16: 4, 17: 4, 18: 4, 19: 4, 20: 4,
+  21: 4, 22: 4, 23: 4, 24: 4, 25: 4, 26: 4, 27: 4, 28: 4, 29: 4, 30: 4,
+  31: 4, 32: 4, 33: 4, 34: 4, 35: 4, 36: 4, 37: 4, 38: 4, 39: 4, 40: 4,
+  41: 4, 42: 4, 43: 4, 44: 4, 45: 4, 46: 4, 47: 4, 48: 4, 49: 4, 50: 4,
 };
 
 /* ===== 1. Данные: 50 машин ===== */
 const CURRENT_YEAR = 2026;
 
-/* Индивидуальные комплектации по маркам.
-   names — названия уровней, mults — множители цены, adds — опции (накопительно). */
+/* Базовые пресеты комплектаций (названия, множители цены, опции) */
 const TRIM_PRESETS = [
   { names: ["Classic", "Standard", "Comfort", "Luxe"], mults: [1, 1.08, 1.18, 1.30], adds: [
     ["Кондиционер", "Электростеклоподъёмники", "ABS и ESP", "2 подушки безопасности", "Штатная магнитола"],
@@ -322,67 +126,181 @@ const TRIM_PRESETS = [
     ["Панорамная крыша", "Вентиляция сидений", "Проекция на лобовое", "Кожа Nappa"] ]},
 ];
 
-const CARS = [
-  { id: 1,  brand: "Lada", model: "Granta", year: 2024, price: 1100000, power: 90, gearbox: "МКПП", drive: "передний", accel: 12.2, body: "sedan", cls: "budget", trimSet: 0, signature: "Обогрев лобового стекла", desc: "Самая доступная новая машина России: простой салон, дешёвые запчасти и обслуживание, идеальна как первый автомобиль." },
-  { id: 2,  brand: "Lada", model: "Granta Cross", year: 2024, price: 1250000, power: 90, gearbox: "МКПП", drive: "передний", accel: 12.8, body: "wagon", cls: "budget", trimSet: 0, signature: "Клиренс 198 мм и обвес", desc: "Приподнятая версия Гранты с защитным обвесом и клиренсом почти 20 см — для дачных дорог и бордюров." },
-  { id: 3,  brand: "Lada", model: "Granta лифтбек", year: 2024, price: 1200000, power: 90, gearbox: "МКПП", drive: "передний", accel: 12.4, body: "hatch", cls: "budget", trimSet: 0, signature: "Практичный кузов лифтбек", desc: "Гранта с кузовом лифтбек: багажник как у универсала, силуэт как у седана." },
-  { id: 4,  brand: "Lada", model: "Vesta", year: 2024, price: 1850000, power: 122, gearbox: "вариатор", drive: "передний", accel: 11.0, body: "sedan", cls: "mass", trimSet: 1, signature: "Цифровая приборная панель", desc: "Флагман АВТОВАЗа: просторный салон, современная мультимедиа и достойная управляемость за свои деньги." },
-  { id: 5,  brand: "Lada", model: "Vesta SW", year: 2024, price: 2000000, power: 122, gearbox: "вариатор", drive: "передний", accel: 11.3, body: "wagon", cls: "mass", trimSet: 1, signature: "Рейлинги и органайзер багажника", desc: "Универсал с огромным багажником и органайзерами — семейный и дачный вариант Весты." },
-  { id: 6,  brand: "Lada", model: "Vesta SW Cross", year: 2024, price: 2150000, power: 122, gearbox: "вариатор", drive: "передний", accel: 11.5, body: "wagon", cls: "mass", trimSet: 1, signature: "Клиренс 203 мм и внедорожный обвес", desc: "Внедорожный универсал: клиренс 203 мм, обвес и подогревы — для регионов с плохими дорогами." },
-  { id: 7,  brand: "Lada", model: "Iskra", year: 2025, price: 1600000, power: 106, gearbox: "МКПП", drive: "передний", accel: 11.7, body: "sedan", cls: "mass", trimSet: 0, signature: "Сервисы Яндекса в мультимедиа", desc: "Новая бюджетная модель АВТОВАЗа 2025 года, промежуточное звено между Грантой и Вестой." },
-  { id: 8,  brand: "Lada", model: "Aura", year: 2025, price: 2600000, power: 122, gearbox: "вариатор", drive: "передний", accel: 10.8, body: "sedan", cls: "mass", trimSet: 1, signature: "Удлинённая база и диван-лаунж", desc: "Удлинённая представительская Веста для такси-бизнеса и корпоративных парков." },
-  { id: 9,  brand: "Lada", model: "Niva Legend", year: 2024, price: 1100000, power: 83, gearbox: "МКПП", drive: "полный", accel: 19.0, body: "suv", cls: "budget", trimSet: 2, signature: "Блокировка межосевого дифференциала", desc: "Легендарный компактный внедорожник с честным полным приводом и понижайкой, не боится грязи." },
-  { id: 10, brand: "Lada", model: "Niva Travel", year: 2024, price: 1350000, power: 80, gearbox: "МКПП", drive: "полный", accel: 18.5, body: "suv", cls: "budget", trimSet: 2, signature: "Внедорожная геометрия и защита днища", desc: "Современная версия Нивы: тот же внедорожный характер, но более цивильный кузов." },
-  { id: 11, brand: "Lada", model: "Largus", year: 2024, price: 1700000, power: 90, gearbox: "МКПП", drive: "передний", accel: 13.8, body: "wagon", cls: "mass", trimSet: 3, signature: "Трансформируемый салон на 7 мест", desc: "Практичный универсал-работяга: до семи мест и распашные двери багажника." },
-  { id: 12, brand: "Lada", model: "Largus Cross", year: 2024, price: 1850000, power: 90, gearbox: "МКПП", drive: "передний", accel: 14.0, body: "wagon", cls: "mass", trimSet: 3, signature: "Клиренс 200 мм и рейлинги", desc: "Largus с увеличенным клиренсом и защитным обвесом — фургон для просёлков." },
-  { id: 13, brand: "УАЗ", model: "Патриот", year: 2024, price: 1900000, power: 150, gearbox: "МКПП", drive: "полный", accel: 14.0, body: "suv", cls: "mass", trimSet: 4, signature: "Блокировка заднего дифференциала", desc: "Рамный внедорожник для настоящего бездорожья: понижайка, блокировки, просторный салон." },
-  { id: 14, brand: "УАЗ", model: "Хантер", year: 2024, price: 1600000, power: 135, gearbox: "МКПП", drive: "полный", accel: 16.0, body: "suv", cls: "budget", trimSet: 4, signature: "Съёмный мягкий верх", desc: "Аскетичный внедорожник с армейскими корнями: минимум электроники, максимум проходимости." },
-  { id: 15, brand: "УАЗ", model: "Пикап", year: 2024, price: 1750000, power: 150, gearbox: "МКПП", drive: "полный", accel: 14.5, body: "suv", cls: "mass", trimSet: 4, signature: "Грузовая платформа с кунгом", desc: "Грузопассажирская версия Патриота с платформой под кунг или груз." },
-  { id: 16, brand: "Москвич", model: "3", year: 2024, price: 2100000, power: 136, gearbox: "вариатор", drive: "передний", accel: 10.8, body: "suv", cls: "mass", trimSet: 5, signature: "Панорамная крыша", desc: "Возрождённая марка: городской кроссовер на платформе JAC с современным салоном." },
-  { id: 17, brand: "Москвич", model: "6", year: 2024, price: 2500000, power: 136, gearbox: "вариатор", drive: "передний", accel: 10.2, body: "hatch", cls: "mass", trimSet: 5, signature: "Бескаркасные двери и кузов лифтбек", desc: "Лифтбек среднего класса с богатым оснащением за разумные деньги." },
-  { id: 18, brand: "Renault", model: "Duster", year: 2021, price: 2000000, power: 114, gearbox: "МКПП", drive: "полный", accel: 12.9, body: "suv", cls: "mass", trimSet: 6, signature: "Внедорожный режим 4WD Lock", desc: "Народный кроссовер с надёжной простой конструкцией и честным полным приводом." },
-  { id: 19, brand: "Renault", model: "Arkana", year: 2021, price: 2200000, power: 150, gearbox: "вариатор", drive: "полный", accel: 10.3, body: "suv", cls: "mass", trimSet: 6, signature: "Купеобразный силуэт и клиренс 205 мм", desc: "Купе-кроссовер с высоким клиренсом и эффектным силуэтом." },
-  { id: 20, brand: "Renault", model: "Logan", year: 2021, price: 1500000, power: 113, gearbox: "вариатор", drive: "передний", accel: 11.9, body: "sedan", cls: "budget", trimSet: 6, signature: "Усиленная подвеска для плохих дорог", desc: "Неубиваемый бюджетник с огромным багажником и подвеской для любых дорог." },
-  { id: 21, brand: "Skoda", model: "Octavia", year: 2021, price: 2400000, power: 150, gearbox: "АКПП", drive: "передний", accel: 8.9, body: "hatch", cls: "mass", trimSet: 7, signature: "Адаптивная подвеска DCC", desc: "Лифтбек гольф-класса с багажником как у универсала и немецкой эргономикой." },
-  { id: 22, brand: "Skoda", model: "Kodiaq", year: 2021, price: 3300000, power: 150, gearbox: "робот", drive: "полный", accel: 9.8, body: "suv", cls: "mass", trimSet: 7, signature: "Третий ряд сидений", desc: "Семейный семиместный кроссовер с практичностью во всём." },
-  { id: 23, brand: "Volkswagen", model: "Tiguan", year: 2022, price: 3600000, power: 150, gearbox: "робот", drive: "полный", accel: 9.2, body: "suv", cls: "mass", trimSet: 8, signature: "Цифровая панель Digital Cockpit", desc: "Бестселлер среди европейских кроссоверов: баланс комфорта, технологий и ликвидности." },
-  { id: 24, brand: "Volkswagen", model: "Touareg", year: 2022, price: 7500000, power: 249, gearbox: "АКПП", drive: "полный", accel: 6.8, body: "suv", cls: "premium", trimSet: 8, signature: "Пневмоподвеска и матричные фары", desc: "Флагманский внедорожник Volkswagen с пневмоподвеской и роскошным салоном." },
-  { id: 25, brand: "Volkswagen", model: "Passat", year: 2021, price: 3000000, power: 150, gearbox: "робот", drive: "передний", accel: 8.7, body: "sedan", cls: "mass", trimSet: 8, signature: "Пакет R-Line и адаптивный круиз", desc: "Классический бизнес-седан для дальних поездок." },
-  { id: 26, brand: "Kia", model: "Rio", year: 2021, price: 1700000, power: 100, gearbox: "АКПП", drive: "передний", accel: 12.2, body: "sedan", cls: "mass", trimSet: 9, signature: "Вентиляция передних сидений", desc: "Одна из самых популярных иномарок России: надёжна, ликвидна, дешёвая в содержании." },
-  { id: 27, brand: "Kia", model: "K5", year: 2021, price: 2900000, power: 150, gearbox: "АКПП", drive: "передний", accel: 9.4, body: "sedan", cls: "mass", trimSet: 9, signature: "Панорамная крыша и аудио Bose", desc: "Стильный бизнес-седан с богатой комплектацией и панорамной крышей." },
-  { id: 28, brand: "Kia", model: "Sportage", year: 2022, price: 3300000, power: 150, gearbox: "АКПП", drive: "полный", accel: 10.3, body: "suv", cls: "mass", trimSet: 10, signature: "Изогнутый дисплей и камеры 360°", desc: "Кроссовер с футуристичным салоном и изогнутым дисплеем." },
-  { id: 29, brand: "Kia", model: "Sorento", year: 2021, price: 4000000, power: 180, gearbox: "АКПП", drive: "полный", accel: 9.8, body: "suv", cls: "premium", trimSet: 10, signature: "Капитанские кресла второго ряда", desc: "Крупный семейный кроссовер вплоть до семи мест." },
-  { id: 30, brand: "Hyundai", model: "Solaris", year: 2021, price: 1600000, power: 123, gearbox: "АКПП", drive: "передний", accel: 11.3, body: "sedan", cls: "mass", trimSet: 11, signature: "Подогрев руля и лобового стекла", desc: "Простой и надёжный седан для города и такси." },
-  { id: 31, brand: "Hyundai", model: "Elantra", year: 2021, price: 2300000, power: 128, gearbox: "АКПП", drive: "передний", accel: 10.9, body: "sedan", cls: "mass", trimSet: 11, signature: "Двойной экран 10,25″", desc: "Дерзкий дизайн и цифровая приборка в компактном седане." },
-  { id: 32, brand: "Hyundai", model: "Sonata", year: 2021, price: 2900000, power: 150, gearbox: "АКПП", drive: "передний", accel: 9.4, body: "sedan", cls: "mass", trimSet: 11, signature: "Проекция на лобовое и Bose", desc: "Комфортный бизнес-седан с тихим салоном." },
-  { id: 33, brand: "Hyundai", model: "Creta", year: 2022, price: 2400000, power: 150, gearbox: "АКПП", drive: "полный", accel: 10.7, body: "suv", cls: "mass", trimSet: 12, signature: "Выбор режимов движения 4WD", desc: "Компактный кроссовер-бестселлер с высоким клиренсом." },
-  { id: 34, brand: "Hyundai", model: "Tucson", year: 2022, price: 3400000, power: 150, gearbox: "АКПП", drive: "полный", accel: 10.4, body: "suv", cls: "mass", trimSet: 12, signature: "Пиксельные LED-фары", desc: "Технологичный кроссовер с пиксельными фарами и просторным салоном." },
-  { id: 35, brand: "Hyundai", model: "Santa Fe", year: 2021, price: 4200000, power: 180, gearbox: "АКПП", drive: "полный", accel: 9.8, body: "suv", cls: "premium", trimSet: 12, signature: "Цифровое зеркало заднего вида", desc: "Большой кроссовер для семьи с премиальным оснащением." },
-  { id: 36, brand: "Genesis", model: "G80", year: 2022, price: 6500000, power: 249, gearbox: "АКПП", drive: "полный", accel: 6.9, body: "sedan", cls: "premium", trimSet: 13, signature: "Аудио Lexicon и шумоподавление", desc: "Корейский ответ немецкой премиальной классике: тишина, материалы, сервис." },
-  { id: 37, brand: "Genesis", model: "GV80", year: 2022, price: 8000000, power: 249, gearbox: "АКПП", drive: "полный", accel: 7.3, body: "suv", cls: "premium", trimSet: 13, signature: "Подвеска со сканером дороги", desc: "Флагманский кроссовер Genesis с подвеской, сканирующей дорогу." },
-  { id: 38, brand: "Toyota", model: "Corolla", year: 2021, price: 2400000, power: 122, gearbox: "вариатор", drive: "передний", accel: 11.0, body: "sedan", cls: "mass", trimSet: 14, signature: "Комплекс безопасности TSS", desc: "Эталон надёжности: миллионы владельцев и минимальные потери стоимости." },
-  { id: 39, brand: "Toyota", model: "Camry", year: 2021, price: 3800000, power: 181, gearbox: "АКПП", drive: "передний", accel: 8.7, body: "sedan", cls: "mass", trimSet: 14, signature: "Премиум-аудио JBL", desc: "Легендарный бизнес-седан: комфорт, ликвидность, огромный ресурс." },
-  { id: 40, brand: "Toyota", model: "RAV4", year: 2022, price: 3900000, power: 149, gearbox: "вариатор", drive: "полный", accel: 10.3, body: "suv", cls: "mass", trimSet: 15, signature: "Внедорожные режимы Multi-Terrain", desc: "Самый продаваемый кроссовер мира: практичность и надёжность." },
-  { id: 41, brand: "Toyota", model: "Land Cruiser 300", year: 2022, price: 11000000, power: 415, gearbox: "АКПП", drive: "полный", accel: 6.7, body: "suv", cls: "luxury", trimSet: 15, signature: "Блокировки и понижающая передача", desc: "Флагманский рамный внедорожник: статус, ресурс и проходимость." },
-  { id: 42, brand: "Lexus", model: "ES", year: 2022, price: 6000000, power: 200, gearbox: "АКПП", drive: "передний", accel: 9.1, body: "sedan", cls: "premium", trimSet: 16, signature: "Пакет F Sport и Mark Levinson", desc: "Представительский седан с плавным ходом и салоном-лаунжем." },
-  { id: 43, brand: "Lexus", model: "RX", year: 2022, price: 8500000, power: 249, gearbox: "АКПП", drive: "полный", accel: 7.7, body: "suv", cls: "premium", trimSet: 17, signature: "Проекция и адаптивная подвеска", desc: "Комфортный премиальный кроссовер для города и трассы." },
-  { id: 44, brand: "Lexus", model: "LX", year: 2022, price: 13000000, power: 415, gearbox: "АКПП", drive: "полный", accel: 6.9, body: "suv", cls: "luxury", trimSet: 17, signature: "Гидроподвеска AHC и Mark Levinson", desc: "Люксовый внедорожник с гидроподвеской и турбо-V6." },
-  { id: 45, brand: "Mazda", model: "CX-5", year: 2021, price: 3200000, power: 150, gearbox: "АКПП", drive: "полный", accel: 10.6, body: "suv", cls: "mass", trimSet: 18, signature: "Адаптивные фары и Bose", desc: "Кроссовер с драйверским характером и премиальным салоном за разумные деньги." },
-  { id: 46, brand: "Mazda", model: "MX-5", year: 2019, price: 3300000, power: 131, gearbox: "МКПП", drive: "задний", accel: 8.3, body: "coupe", cls: "mass", trimSet: 18, signature: "Спортивная подвеска Bilstein", desc: "Лёгкий родстер для удовольствия от вождения: задний привод и механика." },
-  { id: 47, brand: "Nissan", model: "Qashqai", year: 2021, price: 2700000, power: 144, gearbox: "вариатор", drive: "полный", accel: 10.5, body: "suv", cls: "mass", trimSet: 19, signature: "Проекция на лобовое 10,8″", desc: "Пионер класса компактных кроссоверов, сбалансированный и экономичный." },
-  { id: 48, brand: "Nissan", model: "X-Trail", year: 2021, price: 3100000, power: 144, gearbox: "вариатор", drive: "полный", accel: 11.0, body: "suv", cls: "mass", trimSet: 19, signature: "Интеллектуальный полный привод 4x4-i", desc: "Семейный кроссовер с просторным салоном и умным полным приводом." },
-  { id: 49, brand: "Mitsubishi", model: "Outlander", year: 2021, price: 2900000, power: 146, gearbox: "вариатор", drive: "полный", accel: 11.2, body: "suv", cls: "mass", trimSet: 20, signature: "Система полного привода S-AWC", desc: "Просторный кроссовер с фирменным полным приводом S-AWC." },
-  { id: 50, brand: "Subaru", model: "Forester", year: 2021, price: 3400000, power: 150, gearbox: "вариатор", drive: "полный", accel: 10.6, body: "suv", cls: "mass", trimSet: 21, signature: "Симметричный полный привод и X-Mode", desc: "Кроссовер с симметричным полным приводом и отличной обзорностью." },
-];
+/* Моторы: label — отображаемое название, power — л.с., priceAdd — доплата к базовой цене */
+const ENGINE_PRESETS = {
+  lada_small: [
+    { label: "1.6 л, 8V", power: 90, priceAdd: 0 },
+    { label: "1.6 л, 16V", power: 106, priceAdd: 40000 },
+  ],
+  lada_vesta: [
+    { label: "1.6 л, 122 л.с.", power: 122, priceAdd: 0 },
+    { label: "1.8 л, 130 л.с.", power: 130, priceAdd: 60000 },
+  ],
+  uaz: [
+    { label: "2.7 л, бензин", power: 150, priceAdd: 0 },
+    { label: "2.3 л, дизель", power: 135, priceAdd: 80000 },
+  ],
+  moskvich: [
+    { label: "1.5 л, турбо", power: 136, priceAdd: 0 },
+    { label: "1.5 л, турбо AWD", power: 150, priceAdd: 120000 },
+  ],
+  renault: [
+    { label: "1.6 л, бензин", power: 114, priceAdd: 0 },
+    { label: "1.5 л, дизель", power: 110, priceAdd: 50000 },
+    { label: "1.3 л, турбо", power: 150, priceAdd: 90000 },
+  ],
+  skoda: [
+    { label: "1.4 TSI", power: 150, priceAdd: 0 },
+    { label: "2.0 TSI", power: 190, priceAdd: 150000 },
+    { label: "2.0 TDI", power: 150, priceAdd: 100000 },
+  ],
+  vw: [
+    { label: "1.4 TSI", power: 150, priceAdd: 0 },
+    { label: "2.0 TSI", power: 220, priceAdd: 180000 },
+    { label: "2.0 TDI", power: 150, priceAdd: 120000 },
+  ],
+  kia_hyundai: [
+    { label: "1.6 л", power: 123, priceAdd: 0 },
+    { label: "2.0 л", power: 150, priceAdd: 80000 },
+    { label: "2.5 л", power: 180, priceAdd: 150000 },
+  ],
+  genesis: [
+    { label: "2.5 л, турбо", power: 249, priceAdd: 0 },
+    { label: "3.5 л, V6", power: 380, priceAdd: 400000 },
+  ],
+  toyota: [
+    { label: "2.0 л", power: 149, priceAdd: 0 },
+    { label: "2.5 л", power: 181, priceAdd: 120000 },
+    { label: "3.5 л, V6", power: 249, priceAdd: 250000 },
+  ],
+  toyota_lc: [
+    { label: "3.5 л, V6, турбо", power: 415, priceAdd: 0 },
+    { label: "3.3 л, V6, дизель", power: 300, priceAdd: 200000 },
+  ],
+  lexus: [
+    { label: "2.5 л, гибрид", power: 200, priceAdd: 0 },
+    { label: "3.5 л, V6", power: 249, priceAdd: 300000 },
+  ],
+  lexus_lx: [
+    { label: "3.5 л, V6, турбо", power: 415, priceAdd: 0 },
+    { label: "3.3 л, V6, дизель", power: 300, priceAdd: 200000 },
+  ],
+  mazda: [
+    { label: "2.0 л, Skyactiv", power: 150, priceAdd: 0 },
+    { label: "2.5 л, Skyactiv", power: 194, priceAdd: 100000 },
+  ],
+  nissan: [
+    { label: "1.3 л, турбо", power: 144, priceAdd: 0 },
+    { label: "2.0 л", power: 150, priceAdd: 80000 },
+  ],
+  mitsubishi: [
+    { label: "2.4 л", power: 146, priceAdd: 0 },
+    { label: "2.4 л, PHEV", power: 188, priceAdd: 200000 },
+  ],
+  subaru: [
+    { label: "2.5 л, Boxer", power: 150, priceAdd: 0 },
+    { label: "2.4 л, турбо, Boxer", power: 260, priceAdd: 180000 },
+  ],
+};
 
+/* Коробки: label, priceAdd */
+const GEARBOX_PRESETS = {
+  manual: [
+    { label: "МКПП, 5 ст.", priceAdd: 0 },
+    { label: "МКПП, 6 ст.", priceAdd: 30000 },
+  ],
+  auto: [
+    { label: "АКПП, 6 ст.", priceAdd: 80000 },
+    { label: "АКПП, 8 ст.", priceAdd: 120000 },
+  ],
+  cvt: [
+    { label: "Вариатор", priceAdd: 60000 },
+    { label: "Вариатор, спорт-режим", priceAdd: 90000 },
+  ],
+  robot: [
+    { label: "Робот, 6 ст.", priceAdd: 70000 },
+    { label: "Робот, 7 ст. DSG", priceAdd: 110000 },
+  ],
+  lada: [
+    { label: "МКПП, 5 ст.", priceAdd: 0 },
+    { label: "Вариатор", priceAdd: 50000 },
+  ],
+  uaz: [
+    { label: "МКПП, 5 ст.", priceAdd: 0 },
+    { label: "АКПП, 6 ст.", priceAdd: 100000 },
+  ],
+  electric: [
+    { label: "Электро, одноступенчатая", priceAdd: 0 },
+  ],
+};
+
+const CARS = [
+  { id: 1, brand: "Lada", model: "Granta", year: 2024, price: 1100000, power: 90, gearbox: "МКПП", drive: "передний", accel: 12.2, body: "sedan", cls: "budget", trimSet: 0, engineSet: "lada_small", gearboxSet: "lada", signature: "Обогрев лобового стекла", unique: ["Круиз-контроль с ограничителем", "Датчики парковки", "Камера заднего вида"], desc: "Самая доступная новая машина России.", longDesc: "Lada Granta — бестселлер первичного рынка: 500-литровый багажник, расход 7 л по трассе и обслуживание в любом гараже страны. За эти деньги вы получаете новую машину с гарантией, а не десятилетнюю иномарку с пробегом." },
+  { id: 2, brand: "Lada", model: "Granta Cross", year: 2024, price: 1250000, power: 90, gearbox: "МКПП", drive: "передний", accel: 12.8, body: "wagon", cls: "budget", trimSet: 0, engineSet: "lada_small", gearboxSet: "lada", signature: "Клиренс 198 мм и обвес", unique: ["Защита картера", "Рейлинги на крыше", "Внедорожный режим"], desc: "Приподнятая версия Гранты.", longDesc: "Приподнятый универсал на базе Гранты: клиренс 198 мм, пластиковый обвес и защита картера делают его проходимее любого седана. Идеален для дачных дорог и городских бордюров, а складные сиденья превращают салон в грузовую платформу." },
+  { id: 3, brand: "Lada", model: "Granta лифтбек", year: 2024, price: 1200000, power: 90, gearbox: "МКПП", drive: "передний", accel: 12.4, body: "hatch", cls: "budget", trimSet: 0, engineSet: "lada_small", gearboxSet: "lada", signature: "Практичный кузов лифтбек", unique: ["Багажник 440 л со стеклом", "Низкий порог погрузки", "Шторка багажника"], desc: "Гранта с кузовом лифтбек.", longDesc: "Компромисс между седаном и хэтчбеком: багажник открывается вместе со стеклом, как у универсала, а силуэт остаётся строгим. 440 литров полезного объёма и низкий порог погрузки." },
+  { id: 4, brand: "Lada", model: "Vesta", year: 2024, price: 1850000, power: 122, gearbox: "вариатор", drive: "передний", accel: 11.0, body: "sedan", cls: "mass", trimSet: 1, engineSet: "lada_vesta", gearboxSet: "lada", signature: "Цифровая приборная панель", unique: ["Мультимедиа 7″ с CarPlay", "Система ЭРА-ГЛОНАСС", "Климат-контроль"], desc: "Флагман АВТОВАЗа.", longDesc: "Флагман АВТОВАЗа, который не стыдно поставить рядом с иномарками: просторный салон, мультимедиа с CarPlay и подвеска, проглатывающая ямы. Расход 6,5 л и гарантия 3 года." },
+  { id: 5, brand: "Lada", model: "Vesta SW", year: 2024, price: 2000000, power: 122, gearbox: "вариатор", drive: "передний", accel: 11.3, body: "wagon", cls: "mass", trimSet: 1, engineSet: "lada_vesta", gearboxSet: "lada", signature: "Рейлинги и органайзер багажника", unique: ["Багажник 480 л со шторкой", "Ровный пол при сложенных сиденьях", "Органайзеры багажника"], desc: "Универсал с огромным багажником.", longDesc: "Самый практичный кузов в модельном ряду Lada: 480 литров багажника со шторкой и органайзерами, ровный пол при сложенных сиденьях. Для семьи, рыбалки и переездов без компромиссов." },
+  { id: 6, brand: "Lada", model: "Vesta SW Cross", year: 2024, price: 2150000, power: 122, gearbox: "вариатор", drive: "передний", accel: 11.5, body: "wagon", cls: "mass", trimSet: 1, engineSet: "lada_vesta", gearboxSet: "lada", signature: "Клиренс 203 мм и внедорожный обвес", unique: ["Полная защита днища", "Внедорожный обвес", "Шины повышенной проходимости"], desc: "Внедорожный универсал.", longDesc: "Внедорожная версия универсала: 203 мм клиренса, полный обвес и защита моторного отсека. Едет туда, где обычная Веста уже чиркает днищем, сохраняя фирменную управляемость." },
+  { id: 7, brand: "Lada", model: "Iskra", year: 2025, price: 1600000, power: 106, gearbox: "МКПП", drive: "передний", accel: 11.7, body: "sedan", cls: "mass", trimSet: 0, engineSet: "lada_small", gearboxSet: "lada", signature: "Сервисы Яндекса в мультимедиа", unique: ["Цифровая приборка", "Встроенные сервисы Яндекса", "Свежий дизайн"], desc: "Новая бюджетная модель 2025 года.", longDesc: "Новинка 2025 года, вставшая между Грантой и Вестой: свежий дизайн, цифровая приборка и встроенные сервисы Яндекса. По цене бюджетника, по оснащению — как средний класс." },
+  { id: 8, brand: "Lada", model: "Aura", year: 2025, price: 2600000, power: 122, gearbox: "вариатор", drive: "передний", accel: 10.8, body: "sedan", cls: "mass", trimSet: 1, engineSet: "lada_vesta", gearboxSet: "lada", signature: "Удлинённая база и диван-лаунж", unique: ["Колёсная база +25 см", "Откидной подлокотник второго ряда", "Задний климат"], desc: "Удлинённая представительская Веста.", longDesc: "Удлинённая представительская версия Весты: колёсная база +25 см превращает второй ряд в диван-лаунж с откидным подлокотником. Рабочая лошадь бизнес-такси и корпоративных парков." },
+  { id: 9, brand: "Lada", model: "Niva Legend", year: 2024, price: 1100000, power: 83, gearbox: "МКПП", drive: "полный", accel: 19.0, body: "suv", cls: "budget", trimSet: 2, engineSet: "lada_small", gearboxSet: "manual", signature: "Блокировка межосевого дифференциала", unique: ["Постоянный полный привод", "Понижающая передача", "Неразрезные мосты"], desc: "Легендарный компактный внедорожник.", longDesc: "Легенда безотказности: постоянный полный привод, межосевая блокировка и понижающая передача в базе. Там, где кроссоверы буксуют, Нива едет — и чинится в поле." },
+  { id: 10, brand: "Lada", model: "Niva Travel", year: 2024, price: 1350000, power: 80, gearbox: "МКПП", drive: "полный", accel: 18.5, body: "suv", cls: "budget", trimSet: 2, engineSet: "lada_small", gearboxSet: "manual", signature: "Внедорожная геометрия и защита днища", unique: ["Внедорожные шины", "Защита днища", "Рейлинги"], desc: "Современная версия Нивы.", longDesc: "Современная интерпретация классической Нивы: тот же честный полный привод, но кузов, свет и салон уровня городских кроссоверов. Для тех, кому нужен внедорожник каждый день, а не только на охоте." },
+  { id: 11, brand: "Lada", model: "Largus", year: 2024, price: 1700000, power: 90, gearbox: "МКПП", drive: "передний", accel: 13.8, body: "wagon", cls: "mass", trimSet: 3, engineSet: "lada_small", gearboxSet: "manual", signature: "Трансформируемый салон на 7 мест", unique: ["7 мест", "Распашные двери багажника", "Грузовой пакет 560 л"], desc: "Практичный универсал-работяга.", longDesc: "Универсал-трудяга на платформе B0: до семи мест, распашные двери багажника и 560 литров в двухместной конфигурации. Перевезёт стройматериалы, детей и собаку одновременно." },
+  { id: 12, brand: "Lada", model: "Largus Cross", year: 2024, price: 1850000, power: 90, gearbox: "МКПП", drive: "передний", accel: 14.0, body: "wagon", cls: "mass", trimSet: 3, engineSet: "lada_small", gearboxSet: "manual", signature: "Клиренс 200 мм и рейлинги", unique: ["Пластиковый обвес", "Защита картера", "Шины AT"], desc: "Largus с увеличенным клиренсом.", longDesc: "Largus с увеличенным дорожным просветом, рейлингами и защитным обвесом. Дача, лес, размытая грунтовка — для этих сценариев он и создан." },
+  { id: 13, brand: "УАЗ", model: "Патриот", year: 2024, price: 1900000, power: 150, gearbox: "МКПП", drive: "полный", accel: 14.0, body: "suv", cls: "mass", trimSet: 4, engineSet: "uaz", gearboxSet: "uaz", signature: "Блокировка заднего дифференциала", unique: ["Рамная конструкция", "Понижающая передача", "Силовые бамперы"], desc: "Рамный внедорожник.", longDesc: "Рамный внедорожник с неразрезными мостами, блокировкой заднего дифференциала и понижайкой. Пройдёт брод и топи, а починят его в любом райцентре." },
+  { id: 14, brand: "УАЗ", model: "Хантер", year: 2024, price: 1600000, power: 135, gearbox: "МКПП", drive: "полный", accel: 16.0, body: "suv", cls: "budget", trimSet: 4, engineSet: "uaz", gearboxSet: "manual", signature: "Съёмный мягкий верх", unique: ["Механические блокировки", "Лебёдка", "Минимум электроники"], desc: "Аскетичный внедорожник.", longDesc: "Аскетичный вездеход с армейскими корнями: съёмный мягкий верх, механические блокировки и минимум электроники, которой нечему ломаться. Чистый офф-роуд без маркетинга." },
+  { id: 15, brand: "УАЗ", model: "Пикап", year: 2024, price: 1750000, power: 150, gearbox: "МКПП", drive: "полный", accel: 14.5, body: "suv", cls: "mass", trimSet: 4, engineSet: "uaz", gearboxSet: "uaz", signature: "Грузовая платформа с кунгом", unique: ["Съёмный кунг", "Грузоподъёмность 725 кг", "Полный привод"], desc: "Грузопассажирская версия Патриота.", longDesc: "Патриот с грузовой платформой и съёмным кунгом: везёт стройматериалы, квадроциклы и лодку, оставаясь полноценным внедорожником с кабиной." },
+  { id: 16, brand: "Москвич", model: "3", year: 2024, price: 2100000, power: 136, gearbox: "вариатор", drive: "передний", accel: 10.8, body: "suv", cls: "mass", trimSet: 5, engineSet: "moskvich", gearboxSet: "cvt", signature: "Панорамная крыша", unique: ["Камеры 360°", "Проекция на лобовое", "Турбомотор"], desc: "Возрождённая марка.", longDesc: "Возрождённая марка на современной платформе: турбомотор, панорамная крыша и камеры 360° в базе. Выглядит и едет как европейский кроссовер, а стоит как кореец." },
+  { id: 17, brand: "Москвич", model: "6", year: 2024, price: 2500000, power: 136, gearbox: "вариатор", drive: "передний", accel: 10.2, body: "hatch", cls: "mass", trimSet: 5, engineSet: "moskvich", gearboxSet: "cvt", signature: "Бескаркасные двери и кузов лифтбек", unique: ["Цифровая приборка", "Багажник-трансформер", "LED-фары"], desc: "Лифтбек среднего класса.", longDesc: "Лифтбек с бескаркасными дверями и покатой линией крыши: просторный салон, цифровая приборка и багажник-трансформер. Стиль и практичность в одном кузове." },
+  { id: 18, brand: "Renault", model: "Duster", year: 2021, price: 2000000, power: 114, gearbox: "МКПП", drive: "полный", accel: 12.9, body: "suv", cls: "mass", trimSet: 6, engineSet: "renault", gearboxSet: "manual", signature: "Внедорожный режим 4WD Lock", unique: ["Защита картера", "Подвеска для плохих дорог", "Атмосферный мотор"], desc: "Народный кроссовер.", longDesc: "Народный кроссовер с легендарной живучестью: простой атмосферный мотор, честный полный привод и подвеска, рассчитанная на российские дороги. Ликвиден на вторичке как валюта." },
+  { id: 19, brand: "Renault", model: "Arkana", year: 2021, price: 2200000, power: 150, gearbox: "вариатор", drive: "полный", accel: 10.3, body: "suv", cls: "mass", trimSet: 6, engineSet: "renault", gearboxSet: "cvt", signature: "Купеобразный силуэт и клиренс 205 мм", unique: ["LED-фары", "Полный привод", "Спортивные сиденья"], desc: "Купе-кроссовер.", longDesc: "Купе-кроссовер с клиренсом 205 мм: эффектный силуэт, полный привод и просторный салон. Доказательство, что практичный автомобиль может быть красивым." },
+  { id: 20, brand: "Renault", model: "Logan", year: 2021, price: 1500000, power: 113, gearbox: "вариатор", drive: "передний", accel: 11.9, body: "sedan", cls: "budget", trimSet: 6, engineSet: "renault", gearboxSet: "cvt", signature: "Усиленная подвеска для плохих дорог", unique: ["Багажник 510 л", "Мотор ресурсом 400 тыс. км", "Просторный салон"], desc: "Неубиваемый бюджетник.", longDesc: "Эталон неубиваемости: усиленная подвеска, большой багажник и мотор, который ходит 400 тысяч без капиталки. Такси, курьерка и первая машина в семье — его стихия." },
+  { id: 21, brand: "Skoda", model: "Octavia", year: 2021, price: 2400000, power: 150, gearbox: "робот", drive: "передний", accel: 8.9, body: "hatch", cls: "mass", trimSet: 7, engineSet: "skoda", gearboxSet: "robot", signature: "Адаптивная подвеска DCC", unique: ["Багажник 590 л", "Турбомотор с расходом 6 л", "Немецкая эргономика"], desc: "Лифтбек гольф-класса.", longDesc: "Лифтбек, который возит больше универсала: багажник 590 литров, немецкая эргономика и турбомотор с расходом 6 л. Тихая роскошь для тех, кто не любит хвастаться." },
+  { id: 22, brand: "Skoda", model: "Kodiaq", year: 2021, price: 3300000, power: 150, gearbox: "робот", drive: "полный", accel: 9.8, body: "suv", cls: "mass", trimSet: 7, engineSet: "skoda", gearboxSet: "robot", signature: "Третий ряд сидений", unique: ["Трансформер VarioFlex", "7 мест", "Адаптивный круиз"], desc: "Семейный семиместный кроссовер.", longDesc: "Семиместный кроссовер с трансформером VarioFlex: третий ряд убирается в пол, а в двухместной версии багажник больше, чем у многих «взрослых» универсалов." },
+  { id: 23, brand: "Volkswagen", model: "Tiguan", year: 2022, price: 3600000, power: 150, gearbox: "робот", drive: "полный", accel: 9.2, body: "suv", cls: "mass", trimSet: 8, engineSet: "vw", gearboxSet: "robot", signature: "Цифровая панель Digital Cockpit", unique: ["Полный привод 4Motion", "Адаптивная подвеска DCC", "IQ.Drive"], desc: "Бестселлер европейских кроссоверов.", longDesc: "Бестселлер среди европейских кроссоверов: Digital Cockpit, адаптивная подвеска и полный привод 4Motion. Баланс комфорта и управляемости, за который его любят семь лет подряд." },
+  { id: 24, brand: "Volkswagen", model: "Touareg", year: 2022, price: 7500000, power: 249, gearbox: "АКПП", drive: "полный", accel: 6.8, body: "suv", cls: "premium", trimSet: 8, engineSet: "vw", gearboxSet: "auto", signature: "Пневмоподвеска и матричные фары", unique: ["Пневмоподвеска", "Матричные фары IQ.Light", "Кожаный салон"], desc: "Флагманский внедорожник Volkswagen.", longDesc: "Флагман с пневмоподвеской, матричными фарами и салоном из кожи и дерева. Едет по автобану как по рельсам, а по грунту — как внедорожник." },
+  { id: 25, brand: "Volkswagen", model: "Passat", year: 2021, price: 3000000, power: 150, gearbox: "робот", drive: "передний", accel: 8.7, body: "sedan", cls: "mass", trimSet: 8, engineSet: "vw", gearboxSet: "robot", signature: "Пакет R-Line и адаптивный круиз", unique: ["Адаптивный круиз", "Расход 5,5 л по трассе", "IQ.Light"], desc: "Классический бизнес-седан.", longDesc: "Классический бизнес-седан: просторный салон, адаптивный круиз и расход 5,5 л по трассе. Автомобиль для тех, кто ценит спокойную силу и ликвидность." },
+  { id: 26, brand: "Kia", model: "Rio", year: 2021, price: 1700000, power: 100, gearbox: "АКПП", drive: "передний", accel: 12.2, body: "sedan", cls: "mass", trimSet: 9, engineSet: "kia_hyundai", gearboxSet: "auto", signature: "Вентиляция передних сидений", unique: ["Гарантия 5 лет", "Дешёвые запчасти", "Атмосферный мотор"], desc: "Самая популярная иномарка России.", longDesc: "Одна из самых популярных иномарок России: надёжный атмосферник, дешёвые запчасти и гарантия 5 лет. За свои деньги — эталон соотношения цены и оснащения." },
+  { id: 27, brand: "Kia", model: "K5", year: 2021, price: 2900000, power: 150, gearbox: "АКПП", drive: "передний", accel: 9.4, body: "sedan", cls: "mass", trimSet: 9, engineSet: "kia_hyundai", gearboxSet: "auto", signature: "Панорамная крыша и аудио Bose", unique: ["Проекция на лобовое", "Вентиляция сидений", "Адаптивный круиз"], desc: "Стильный бизнес-седан.", longDesc: "Стильный бизнес-седан с богатой комплектацией и панорамной крышей. Выглядит дороже, чем стоит, и не теряет в цене годами." },
+  { id: 28, brand: "Kia", model: "Sportage", year: 2022, price: 3300000, power: 150, gearbox: "АКПП", drive: "полный", accel: 10.3, body: "suv", cls: "mass", trimSet: 10, engineSet: "kia_hyundai", gearboxSet: "auto", signature: "Изогнутый дисплей и камеры 360°", unique: ["Пакет GT-Line", "Спортивная подвеска", "Аудио Harman Kardon"], desc: "Кроссовер с футуристичным салоном.", longDesc: "Кроссовер с футуристичным салоном: изогнутый дисплей, камеры 360° и полный привод. В топовой версии — пакет GT-Line со спортивной подвеской." },
+  { id: 29, brand: "Kia", model: "Sorento", year: 2021, price: 4000000, power: 180, gearbox: "АКПП", drive: "полный", accel: 9.8, body: "suv", cls: "premium", trimSet: 10, engineSet: "kia_hyundai", gearboxSet: "auto", signature: "Капитанские кресла второго ряда", unique: ["Три зоны климата", "7 мест", "Электропривод багажника"], desc: "Крупный семейный кроссовер.", longDesc: "Крупный семейный кроссовер вплоть до семи мест: капитанские кресла второго ряда, три зоны климата и багажник для колясок, велосипеда и чемоданов одновременно." },
+  { id: 30, brand: "Hyundai", model: "Solaris", year: 2021, price: 1600000, power: 123, gearbox: "АКПП", drive: "передний", accel: 11.3, body: "sedan", cls: "mass", trimSet: 11, engineSet: "kia_hyundai", gearboxSet: "auto", signature: "Подогрев руля и лобового стекла", unique: ["Климат-контроль", "Камера заднего вида", "Расход 6 л"], desc: "Простой и надёжный седан.", longDesc: "Простой и надёжный седан для города и такси: подогрев руля, климат-контроль и расход 6 л. Миллионы на дорогах — лучшее подтверждение живучести." },
+  { id: 31, brand: "Hyundai", model: "Elantra", year: 2021, price: 2300000, power: 128, gearbox: "АКПП", drive: "передний", accel: 10.9, body: "sedan", cls: "mass", trimSet: 11, engineSet: "kia_hyundai", gearboxSet: "auto", signature: "Двойной экран 10,25″", unique: ["Комплекс SmartSense", "Аудио Bose", "LED-фары"], desc: "Дерзкий дизайн и цифровая приборка.", longDesc: "Дерзкий дизайн и цифровая приборка в компактном седане: двойной экран 10,25″, комплекс SmartSense и аудиосистема Bose. Внутри кажется классом выше." },
+  { id: 32, brand: "Hyundai", model: "Sonata", year: 2021, price: 2900000, power: 150, gearbox: "АКПП", drive: "передний", accel: 9.4, body: "sedan", cls: "mass", trimSet: 11, engineSet: "kia_hyundai", gearboxSet: "auto", signature: "Проекция на лобовое и Bose", unique: ["Вентиляция сидений", "Адаптивный круиз", "Тихий салон"], desc: "Комфортный бизнес-седан.", longDesc: "Комфортный бизнес-седан с тихим салоном: проекция на лобовое, аудиосистема Bose и вентиляция сидений. Спокойная сила за разумные деньги." },
+  { id: 33, brand: "Hyundai", model: "Creta", year: 2022, price: 2400000, power: 150, gearbox: "АКПП", drive: "полный", accel: 10.7, body: "suv", cls: "mass", trimSet: 12, engineSet: "kia_hyundai", gearboxSet: "auto", signature: "Выбор режимов движения 4WD", unique: ["Камеры 360°", "Высокий клиренс", "Аудио Bose"], desc: "Компактный кроссовер-бестселлер.", longDesc: "Компактный кроссовер-бестселлер с высоким клиренсом: полный привод с блокировкой, камеры 360° и аудиосистема Bose. Городской размер, внедорожные амбиции." },
+  { id: 34, brand: "Hyundai", model: "Tucson", year: 2022, price: 3400000, power: 150, gearbox: "АКПП", drive: "полный", accel: 10.4, body: "suv", cls: "mass", trimSet: 12, engineSet: "kia_hyundai", gearboxSet: "auto", signature: "Пиксельные LED-фары", unique: ["Проекция на лобовое", "Адаптивный круиз", "Полный привод"], desc: "Технологичный кроссовер.", longDesc: "Технологичный кроссовер с пиксельными фарами и просторным салоном: проекция на лобовое, адаптивный круиз и полный привод. Заметен и в потоке, и на бездорожье." },
+  { id: 35, brand: "Hyundai", model: "Santa Fe", year: 2021, price: 4200000, power: 180, gearbox: "АКПП", drive: "полный", accel: 9.8, body: "suv", cls: "premium", trimSet: 12, engineSet: "kia_hyundai", gearboxSet: "auto", signature: "Цифровое зеркало заднего вида", unique: ["Три ряда сидений", "Аудио Bose", "Камеры 360°"], desc: "Большой кроссовер для семьи.", longDesc: "Большой кроссовер для семьи с премиальным оснащением: цифровое зеркало, три ряда сидений и полный привод. Комфорт бизнес-класса в практичном формате." },
+  { id: 36, brand: "Genesis", model: "G80", year: 2022, price: 6500000, power: 249, gearbox: "АКПП", drive: "полный", accel: 6.9, body: "sedan", cls: "premium", trimSet: 13, engineSet: "genesis", gearboxSet: "auto", signature: "Аудио Lexicon и шумоподавление", unique: ["Кожа Nappa", "Массаж сидений", "Адаптивная подвеска"], desc: "Корейский ответ немецкой премиальной классике.", longDesc: "Корейский ответ немецкой «премиальной тройке»: кожа Nappa, аудио Lexicon и активное шумоподавление. Тишина и материалы уровня флагманов за меньшие деньги." },
+  { id: 37, brand: "Genesis", model: "GV80", year: 2022, price: 8000000, power: 249, gearbox: "АКПП", drive: "полный", accel: 7.3, body: "suv", cls: "premium", trimSet: 13, engineSet: "genesis", gearboxSet: "auto", signature: "Подвеска со сканером дороги", unique: ["Аудио Lexicon", "Массаж сидений", "Панорамная крыша"], desc: "Флагманский кроссовер Genesis.", longDesc: "Флагманский кроссовер с подвеской, сканирующей дорогу камерой: неровности сглаживаются ещё до наезда. Роскошь, которая едет." },
+  { id: 38, brand: "Toyota", model: "Corolla", year: 2021, price: 2400000, power: 122, gearbox: "вариатор", drive: "передний", accel: 11.0, body: "sedan", cls: "mass", trimSet: 14, engineSet: "toyota", gearboxSet: "cvt", signature: "Комплекс безопасности TSS", unique: ["Гарантия ликвидности", "Расход 6 л", "Подогрев сидений"], desc: "Эталон надёжности.", longDesc: "Эталон надёжности: миллионы владельцев, минимальная потеря стоимости и комплекс безопасности TSS в базе. Машина, которую покупают на десять лет." },
+  { id: 39, brand: "Toyota", model: "Camry", year: 2021, price: 3800000, power: 181, gearbox: "АКПП", drive: "передний", accel: 8.7, body: "sedan", cls: "mass", trimSet: 14, engineSet: "toyota", gearboxSet: "auto", signature: "Премиум-аудио JBL", unique: ["Проекция на лобовое", "Вентиляция сидений", "Адаптивный круиз"], desc: "Легендарный бизнес-седан.", longDesc: "Легендарный бизнес-седан: комфорт, ликвидность и огромный ресурс. JBL, проекция и вентиляция сидений в топовой комплектации." },
+  { id: 40, brand: "Toyota", model: "RAV4", year: 2022, price: 3900000, power: 149, gearbox: "вариатор", drive: "полный", accel: 10.3, body: "suv", cls: "mass", trimSet: 15, engineSet: "toyota", gearboxSet: "cvt", signature: "Внедорожные режимы Multi-Terrain", unique: ["Полный привод", "Камеры 360°", "Аудио JBL"], desc: "Самый продаваемый кроссовер мира.", longDesc: "Самый продаваемый кроссовер мира: полный привод с режимами Multi-Terrain, просторный салон и расход 6,5 л. Практичность в чистом виде." },
+  { id: 41, brand: "Toyota", model: "Land Cruiser 300", year: 2022, price: 11000000, power: 415, gearbox: "АКПП", drive: "полный", accel: 6.7, body: "suv", cls: "luxury", trimSet: 15, engineSet: "toyota_lc", gearboxSet: "auto", signature: "Блокировки и понижающая передача", unique: ["Турбо-V6", "Пневмоподвеска", "Mark Levinson"], desc: "Флагманский рамный внедорожник.", longDesc: "Флагман без компромиссов: блокировки, понижайка и турбо-V6. Статус, ресурс и проходимость, за которые платят и ждут в очереди." },
+  { id: 42, brand: "Lexus", model: "ES", year: 2022, price: 6000000, power: 200, gearbox: "АКПП", drive: "передний", accel: 9.1, body: "sedan", cls: "premium", trimSet: 16, engineSet: "lexus", gearboxSet: "auto", signature: "Пакет F Sport и Mark Levinson", unique: ["Массаж сидений", "Адаптивная подвеска", "Проекция на лобовое"], desc: "Представительский седан.", longDesc: "Представительский седан с плавным ходом и салоном-лаунжем: Mark Levinson, массаж и адаптивная подвеска. Тихая роскошь в японском исполнении." },
+  { id: 43, brand: "Lexus", model: "RX", year: 2022, price: 8500000, power: 249, gearbox: "АКПП", drive: "полный", accel: 7.7, body: "suv", cls: "premium", trimSet: 17, engineSet: "lexus", gearboxSet: "auto", signature: "Проекция и адаптивная подвеска", unique: ["Mark Levinson", "Камеры 360°", "Панорамная крыша"], desc: "Комфортный премиальный кроссовер.", longDesc: "Комфортный премиальный кроссовер для города и трассы: проекция, адаптивная подвеска и аудиосистема Mark Levinson. Комфорт, который не хочется менять." },
+  { id: 44, brand: "Lexus", model: "LX", year: 2022, price: 13000000, power: 415, gearbox: "АКПП", drive: "полный", accel: 6.9, body: "suv", cls: "luxury", trimSet: 17, engineSet: "lexus_lx", gearboxSet: "auto", signature: "Гидроподвеска AHC и Mark Levinson", unique: ["Турбо-V6", "Блокировки", "7 мест"], desc: "Люксовый внедорожник.", longDesc: "Люксовый внедорожник с гидроподвеской AHC и турбо-V6: едет по бездорожью и по автобану одинаково уверенно. Вершина японской инженерии." },
+  { id: 45, brand: "Mazda", model: "CX-5", year: 2021, price: 3200000, power: 150, gearbox: "АКПП", drive: "полный", accel: 10.6, body: "suv", cls: "mass", trimSet: 18, engineSet: "mazda", gearboxSet: "auto", signature: "Адаптивные фары и Bose", unique: ["Точная управляемость", "Проекция на лобовое", "Кожа Nappa"], desc: "Кроссовер с драйверским характером.", longDesc: "Кроссовер с драйверским характером и премиальным салоном за разумные деньги: адаптивные фары, аудиосистема Bose и проекция на лобовое." },
+  { id: 46, brand: "Mazda", model: "MX-5", year: 2019, price: 3300000, power: 131, gearbox: "МКПП", drive: "задний", accel: 8.3, body: "coupe", cls: "mass", trimSet: 18, engineSet: "mazda", gearboxSet: "manual", signature: "Спортивная подвеска Bilstein", unique: ["Задний привод", "Механическая КПП", "Съёмная крыша"], desc: "Лёгкий родстер для удовольствия.", longDesc: "Лёгкий родстер для удовольствия от вождения: задний привод, механика и вес менее тонны. Настоящий спортивный снаряд на каждый день." },
+  { id: 47, brand: "Nissan", model: "Qashqai", year: 2021, price: 2700000, power: 144, gearbox: "вариатор", drive: "полный", accel: 10.5, body: "suv", cls: "mass", trimSet: 19, engineSet: "nissan", gearboxSet: "cvt", signature: "Проекция на лобовое 10,8″", unique: ["ProPILOT", "Камеры 360°", "Экономичный турбомотор"], desc: "Пионер класса кроссоверов.", longDesc: "Пионер класса компактных кроссоверов: экономичный турбомотор, ProPILOT и камеры 360°. Сбалансированный автомобиль без слабых мест." },
+  { id: 48, brand: "Nissan", model: "X-Trail", year: 2021, price: 3100000, power: 144, gearbox: "вариатор", drive: "полный", accel: 11.0, body: "suv", cls: "mass", trimSet: 19, engineSet: "nissan", gearboxSet: "cvt", signature: "Интеллектуальный полный привод 4x4-i", unique: ["7 мест", "Просторный салон", "Аудио Bose"], desc: "Семейный кроссовер.", longDesc: "Семейный кроссовер с интеллектуальным полным приводом 4x4-i и просторным салоном. Умный, тихий и готовый к дальним поездкам." },
+  { id: 49, brand: "Mitsubishi", model: "Outlander", year: 2021, price: 2900000, power: 146, gearbox: "вариатор", drive: "полный", accel: 11.2, body: "suv", cls: "mass", trimSet: 20, engineSet: "mitsubishi", gearboxSet: "cvt", signature: "Система полного привода S-AWC", unique: ["Версия PHEV", "Аудио Rockford Fosgate", "Три ряда сидений"], desc: "Кроссовер с фирменным полным приводом.", longDesc: "Кроссовер с фирменным полным приводом S-AWC и версией PHEV: электротяга в городе и проходимость на трассе. Технологии, проверенные ралли-рейдами." },
+  { id: 50, brand: "Subaru", model: "Forester", year: 2021, price: 3400000, power: 150, gearbox: "вариатор", drive: "полный", accel: 10.6, body: "suv", cls: "mass", trimSet: 21, engineSet: "subaru", gearboxSet: "cvt", signature: "Симметричный полный привод и X-Mode", unique: ["Оппозитный мотор", "EyeSight", "Аудио Harman Kardon"], desc: "Кроссовер с симметричным полным приводом.", longDesc: "Кроссовер с симметричным полным приводом и оппозитным мотором: отличная обзорность, X-Mode для бездорожья и система EyeSight. Для тех, кто не боится снега и грунтовки." },
+];
 function buildTrims(car) {
   const p = TRIM_PRESETS[car.trimSet] || TRIM_PRESETS[0];
+  const uniq = car.unique || [];
   const cumulative = [];
   return p.names.map((name, i) => {
     cumulative.push(...p.adds[i]);
+    if (uniq[i - 1]) cumulative.push(uniq[i - 1]);
     const features = [...cumulative];
     if (i === p.names.length - 1) features.push(car.signature);
-    return { name, price: Math.round((car.price * p.mults[i]) / 10000) * 10000, features };
+    // Убираем дубликаты, сохраняя порядок первого вхождения
+    return {
+      name,
+      price: Math.round((car.price * p.mults[i]) / 10000) * 10000,
+      features: [...new Set(features)],
+    };
   });
 }
 for (const car of CARS) car.trims = buildTrims(car);
@@ -559,6 +477,78 @@ function createTrimBadge(index, name) {
   return badge;
 }
 
+/* ===== Селекторы мотора и коробки ===== */
+function getEnginePriceAdd(car, idx) {
+  const engines = ENGINE_PRESETS[car.engineSet] || [];
+  return engines[idx]?.priceAdd || 0;
+}
+function getGearboxPriceAdd(car, idx) {
+  const boxes = GEARBOX_PRESETS[car.gearboxSet] || [];
+  return boxes[idx]?.priceAdd || 0;
+}
+function getEnginePower(car, idx) {
+  const engines = ENGINE_PRESETS[car.engineSet] || [];
+  return engines[idx]?.power || car.power;
+}
+function getGearboxLabel(car, idx) {
+  const boxes = GEARBOX_PRESETS[car.gearboxSet] || [];
+  return boxes[idx]?.label || car.gearbox;
+}
+function getEngineAccel(car, idx) {
+  const eng = (ENGINE_PRESETS[car.engineSet] || [])[idx];
+  if (!eng) return car.accel;
+  // каждые +10 л.с. ≈ −0.4 с к разгону
+  return Math.max(3.5, car.accel + (car.power - eng.power) * 0.04);
+}
+function getEngineFuel(car, idx) {
+  const eng = (ENGINE_PRESETS[car.engineSet] || [])[idx];
+  const p = eng ? eng.power : car.power;
+  const bodyBonus = { suv: 1.2, wagon: 0.6, coupe: -0.3, hatch: 0.2, sedan: 0 }[car.body] || 0;
+  return 5.5 + p * 0.02 + bodyBonus; // л/100 км смешанный
+}
+
+function renderEngineSelect(car, onChange) {
+  const engines = ENGINE_PRESETS[car.engineSet] || [];
+  if (engines.length <= 1) return null;
+  const wrap = document.createElement("div");
+  wrap.className = "engine-select";
+  const label = document.createElement("label");
+  label.className = "engine-select__label";
+  label.textContent = "Двигатель";
+  const select = document.createElement("select");
+  select.className = "engine-select__select";
+  engines.forEach((eng, i) => {
+    const opt = document.createElement("option");
+    opt.value = String(i);
+    opt.textContent = `${eng.label} — ${eng.power} л.с.${eng.priceAdd ? ` (+${formatPrice(eng.priceAdd)})` : ""}`;
+    select.append(opt);
+  });
+  select.addEventListener("change", () => onChange(Number(select.value)));
+  wrap.append(label, select);
+  return wrap;
+}
+
+function renderGearboxSelect(car, onChange) {
+  const boxes = GEARBOX_PRESETS[car.gearboxSet] || [];
+  if (boxes.length <= 1) return null;
+  const wrap = document.createElement("div");
+  wrap.className = "gearbox-select";
+  const label = document.createElement("label");
+  label.className = "gearbox-select__label";
+  label.textContent = "Коробка";
+  const select = document.createElement("select");
+  select.className = "gearbox-select__select";
+  boxes.forEach((box, i) => {
+    const opt = document.createElement("option");
+    opt.value = String(i);
+    opt.textContent = `${box.label}${box.priceAdd ? ` (+${formatPrice(box.priceAdd)})` : ""}`;
+    select.append(opt);
+  });
+  select.addEventListener("change", () => onChange(Number(select.value)));
+  wrap.append(label, select);
+  return wrap;
+}
+
 const toast = $("#toast");
 let toastTimer = null;
 function showToast(message) {
@@ -568,30 +558,19 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2600);
 }
 
-/* ===== 3. Тема и меню ===== */
 const themeBtn = $("#theme-toggle");
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  themeBtn.setAttribute("aria-pressed", String(theme === "dark"));
+  document.documentElement.style.colorScheme = theme;
+  if (themeBtn) themeBtn.setAttribute("aria-pressed", String(theme === "dark"));
   try { localStorage.setItem("theme", theme); } catch (e) {}
 }
-themeBtn.addEventListener("click", () => {
+if (themeBtn) themeBtn.addEventListener("click", () => {
   applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
 });
-applyTheme(document.documentElement.dataset.theme || "light");
-
-const burger = $("#burger");
-const nav = $("#site-nav");
-function setMenu(open) {
-  nav.classList.toggle("is-open", open);
-  burger.setAttribute("aria-expanded", String(open));
-  burger.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
-}
-burger.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
-nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && nav.classList.contains("is-open")) { setMenu(false); burger.focus(); }
-});
+let savedTheme = null;
+try { savedTheme = localStorage.getItem("theme"); } catch (e) {}
+applyTheme(savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark");
 
 function updateNavCounts() {
   for (const el of document.querySelectorAll(".js-garage-count")) el.textContent = String(garage.size);
@@ -781,6 +760,14 @@ if (grid) {
   filtersForm.addEventListener("change", window.renderCatalog);
   filtersForm.addEventListener("submit", (e) => e.preventDefault());
   filtersForm.addEventListener("reset", () => requestAnimationFrame(window.renderCatalog));
+
+  /* первый рендер сразу, не дожидаясь конца файла */
+  window.renderCatalog();
+  const setStat = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+  setStat("#stat-cars", CARS.length);
+  setStat("#stat-brands", new Set(CARS.map((c) => c.brand)).size);
+  setStat("#stat-bodies", new Set(CARS.map((c) => c.body)).size);
+  setStat("#stat-trims", CARS.reduce((s, c) => s + c.trims.length, 0));
 
   const navLinks = [...nav.querySelectorAll('.nav__link[href^="index.html#"], .nav__link[href^="#"]')];
   const spy = new IntersectionObserver((entries) => {
@@ -1107,25 +1094,66 @@ if (carPage) {
   } else {
     carPage.hidden = false;
     document.title = `${car.brand} ${car.model} — Автокаталог «Гараж»`;
+
+    // Галерея
     $("#car-img").append(createGallery(car, "big"));
+
+    // Заголовок и теги
     $("#car-title").textContent = `${car.brand} ${car.model}`;
     const tags = $("#car-tags");
     for (const text of [String(car.year), BODY_TYPES[car.body].label, CLASSES[car.cls].label, `#${car.id}`]) {
       const tag = document.createElement("span"); tag.className = "tag"; tag.textContent = text; tags.append(tag);
     }
-    $("#car-desc").textContent = car.desc;
+
+    // Описание
+    $("#car-desc").textContent = car.longDesc || car.desc;
     $("#car-used").textContent = `~${formatPrice(usedPrice(car))}`;
 
+    // Элементы
     const priceEl = $("#car-price");
     const equipCount = $("#car-equip-count");
     const equipList = $("#car-equip-list");
-    function refreshTrim() {
-      const trim = getTrim(car);
-      priceEl.textContent = formatPrice(trim.price);
-      equipCount.textContent = `${trim.features.length} ${plural(trim.features.length, ["опция", "опции", "опций"])}`;
-      renderEquipList(equipList, car, trim);
+    const powerEl = $("#car-power-value");
+    const gearboxEl = $("#car-gearbox-value");
+    const driveEl = $("#car-drive-value");
+    const accelEl = $("#car-accel-value");
+    const fuelEl = $("#car-fuel-value");
+    const classEl = $("#car-class-value");
+    const bodyEl = $("#car-body-value");
+
+    // Формулы разгона и расхода от мотора
+    function getEngineAccel(idx) {
+      const eng = (ENGINE_PRESETS[car.engineSet] || [])[idx];
+      if (!eng) return car.accel;
+      return Math.max(3.5, car.accel + (car.power - eng.power) * 0.04);
+    }
+    function getEngineFuel(idx) {
+      const eng = (ENGINE_PRESETS[car.engineSet] || [])[idx];
+      const p = eng ? eng.power : car.power;
+      const bodyBonus = { suv: 1.2, wagon: 0.6, coupe: -0.3, hatch: 0.2, sedan: 0 }[car.body] || 0;
+      return 5.5 + p * 0.02 + bodyBonus;
     }
 
+    let engineIdx = 0;
+    let gearboxIdx = 0;
+
+    function refreshTrim() {
+      const trim = getTrim(car);
+      const engineAdd = getEnginePriceAdd(car, engineIdx);
+      const gearboxAdd = getGearboxPriceAdd(car, gearboxIdx);
+      priceEl.textContent = formatPrice(trim.price + engineAdd + gearboxAdd);
+      equipCount.textContent = `${trim.features.length} ${plural(trim.features.length, ["опция", "опции", "опций"])}`;
+      renderEquipList(equipList, car, trim);
+      if (powerEl) powerEl.textContent = `${getEnginePower(car, engineIdx)} л.с.`;
+      if (gearboxEl) gearboxEl.textContent = getGearboxLabel(car, gearboxIdx);
+      if (accelEl) accelEl.textContent = `${getEngineAccel(engineIdx).toFixed(1)} с`;
+      if (fuelEl) fuelEl.textContent = `${getEngineFuel(engineIdx).toFixed(1)} л`;
+      if (driveEl) driveEl.textContent = car.drive;
+      if (classEl) classEl.textContent = CLASSES[car.cls].label;
+      if (bodyEl) bodyEl.textContent = BODY_TYPES[car.body].label;
+    }
+
+    // Комплектации
     const trimsBox = $("#car-trims");
     const fieldset = document.createElement("fieldset");
     fieldset.className = "trims";
@@ -1153,20 +1181,27 @@ if (carPage) {
       syncUI();
     });
     trimsBox.append(fieldset);
+
+    // Селектор мотора
+    const engineSelect = renderEngineSelect(car, (idx) => {
+      engineIdx = idx;
+      refreshTrim();
+      priceEl.classList.add("price-pop");
+    });
+    if (engineSelect) trimsBox.append(engineSelect);
+
+    // Селектор коробки
+    const gearboxSelect = renderGearboxSelect(car, (idx) => {
+      gearboxIdx = idx;
+      refreshTrim();
+      priceEl.classList.add("price-pop");
+    });
+    if (gearboxSelect) trimsBox.append(gearboxSelect);
+
     refreshTrim();
     priceEl.addEventListener("animationend", () => priceEl.classList.remove("price-pop"));
 
-    const specs = $("#car-specs");
-    for (const [name, value] of [
-      ["Мощность", `${car.power} л.с.`], ["Коробка", car.gearbox], ["Привод", car.drive],
-      ["0–100 км/ч", `${car.accel.toFixed(1)} с`], ["Класс", CLASSES[car.cls].label], ["Кузов", BODY_TYPES[car.body].label],
-    ]) {
-      const row = document.createElement("div");
-      const dt = document.createElement("dt"); dt.textContent = name;
-      const dd = document.createElement("dd"); dd.textContent = value;
-      row.append(dt, dd); specs.append(row);
-    }
-
+    // Кнопки
     const garageBtn = $("#car-garage-btn");
     garageBtn.dataset.id = car.id;
     garageBtn.addEventListener("click", () => toggleGarage(car.id));
