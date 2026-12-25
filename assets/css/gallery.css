@@ -1,0 +1,53 @@
+/* Галерея: свайп на телефоне, стрелки и точки на компе */
+.gallery { position: relative; }
+.gallery__track {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; border-radius: 10px;
+}
+.gallery__track::-webkit-scrollbar { display: none; }
+.gallery__track:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Пропорция задаётся на слайде, а не на картинке */
+.gallery__slide {
+  flex: 0 0 100%; scroll-snap-align: start;
+  width: 100%; aspect-ratio: 2 / 1;
+  background: var(--badge-bg); border-radius: 10px;
+  overflow: hidden;
+}
+.gallery__slide img {
+  width: 100%; height: 100%; display: block;
+  object-fit: cover; /* заполняет без искажений */
+  object-position: center;
+}
+
+/* Большая галерея на странице машины — шире */
+.gallery--big .gallery__slide { aspect-ratio: 16 / 10; }
+
+/* Машина без фото: силуэт вписан, не обрезается */
+.gallery--single .gallery__track { background: var(--badge-bg); padding: 8px; }
+.gallery--big.gallery--single .gallery__track { padding: 12px; }
+.gallery--single .gallery__slide { aspect-ratio: 2 / 1; }
+.gallery--single .gallery__slide img { object-fit: contain; }
+.gallery--single .gallery__btn, .gallery--single .gallery__dots { display: none; }
+
+/* Стрелки */
+.gallery__btn {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border);
+  background: var(--card); color: var(--text); opacity: .92; cursor: pointer;
+  font-size: 1rem; line-height: 1; display: flex; align-items: center; justify-content: center;
+}
+.gallery__btn:hover { border-color: var(--accent); color: var(--accent); }
+.gallery__btn--prev { left: 8px; }
+.gallery__btn--next { right: 8px; }
+.gallery--big .gallery__btn { width: 38px; height: 38px; font-size: 1.25rem; }
+
+/* Точки */
+.gallery__dots { position: absolute; bottom: 8px; left: 0; right: 0; z-index: 2;
+  display: flex; justify-content: center; gap: 6px; }
+.gallery__dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--card); opacity: .55; cursor: pointer; }
+.gallery__dot.is-active { opacity: 1; background: var(--accent); }
+
+/* На странице машины убираем двойную рамку */
+.car-page__img { padding: 0; background: transparent; border: 0; }
