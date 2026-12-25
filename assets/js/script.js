@@ -677,6 +677,7 @@ if (grid) {
     legend.className = "sr-only"; legend.textContent = `Комплектация ${car.brand} ${car.model}`;
     trims.append(legend);
     const current = getTrimIndex(car);
+   
     car.trims.forEach((trim, i) => {
       const label = document.createElement("label");
       label.className = `trim trim-lv${i % 4}`;
@@ -1233,3 +1234,4 @@ if (window.renderCatalog) {
 if (window.renderGarage) window.renderGarage();
 if (window.renderComparePage) window.renderComparePage();
 renderCompareBar();
+
